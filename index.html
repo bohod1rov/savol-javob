@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Jahongir — Savol-Javob</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: 'Nunito', sans-serif; background: #e8eaf6; overflow-x: hidden; }
+
+  .hero {
+    background: linear-gradient(135deg, #1a237e 0%, #1565c0 100%);
+    padding: 2.2rem 1.2rem 2.8rem;
+    text-align: center;
+    border-radius: 0 0 2rem 2rem;
+    box-shadow: 0 6px 24px rgba(26,35,126,0.28);
+  }
+  .hero h1 { font-size: clamp(1.3rem, 5.5vw, 1.9rem); font-weight: 900; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.2); margin-bottom: 0.25rem; }
+  .hero p { font-size: clamp(0.88rem, 3.8vw, 1rem); color: #c5cae9; font-weight: 700; }
+
+  .card {
+    background: #fff;
+    border-radius: 1.6rem;
+    box-shadow: 0 4px 28px rgba(26,35,126,0.13);
+    padding: 1.6rem 1.3rem 1.4rem;
+    margin: 1.3rem auto 1.5rem;
+    width: calc(100% - 2rem);
+    max-width: 500px;
+  }
+
+  .start-screen { text-align: center; padding: 0.5rem 0 0.8rem; }
+  .start-screen .flower { font-size: 3.2rem; margin-bottom: 0.6rem; }
+  .start-screen h2 { font-size: 1.3rem; font-weight: 800; color: #1a237e; margin-bottom: 0.45rem; }
+  .start-screen p { font-size: 0.97rem; color: #283593; font-weight: 600; margin-bottom: 0.2rem; line-height: 1.5; }
+
+  .btn-start {
+    margin-top: 1.6rem;
+    display: inline-block;
+    background: #fff;
+    color: #1a237e;
+    border: 2.5px solid #1a237e;
+    border-radius: 99px;
+    padding: 0.85rem 2.8rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, transform 0.13s;
+  }
+  .btn-start:hover, .btn-start:active { background: #1a237e; color: #fff; transform: scale(1.04); }
+
+  .q-label { font-size: 0.82rem; font-weight: 800; color: #1565c0; letter-spacing: 0.5px; margin-bottom: 0.45rem; }
+  .bar-wrap { background: #c5cae9; border-radius: 99px; height: 9px; margin-bottom: 1.1rem; overflow: hidden; }
+  .bar-fill { height: 9px; background: linear-gradient(90deg, #1a237e, #1565c0); border-radius: 99px; transition: width 0.4s ease; }
+
+  .q-text { font-size: clamp(1rem, 4.5vw, 1.15rem); font-weight: 800; color: #0d1333; margin-bottom: 1.1rem; line-height: 1.45; }
+
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .opt {
+    border: none; outline: none;
+    border-radius: 1rem;
+    padding: 0.75rem 0.5rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(0.82rem, 3.5vw, 0.95rem);
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .opt-correct {
+    background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+    color: #1a237e;
+    border: 2.5px solid #1a237e;
+  }
+  .opt-correct:active { background: linear-gradient(135deg, #9fa8da 0%, #c5cae9 100%); }
+
+  .opt-wrong {
+    background: #f0f2ff;
+    color: #3949ab;
+    border: 2px solid #9fa8da;
+    transition: none;
+  }
+  .opt-wrong.frozen {
+    pointer-events: none;
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  @keyframes shake {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-6px); }
+    40%  { transform: translateX(6px); }
+    60%  { transform: translateX(-5px); }
+    80%  { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+  }
+  .opt-wrong.shaking { animation: shake 0.35s ease; }
+
+  .feedback { min-height: 1.6rem; margin-top: 0.7rem; text-align: center; font-size: 0.95rem; font-weight: 700; }
+  .fb-ok { color: #1b5e20; background: #e8f5e9; border-radius: 0.6rem; padding: 0.28rem 0.9rem; display: inline-block; }
+
+  .result-screen { text-align: center; padding: 0.8rem 0; }
+  .result-screen .r-emoji { font-size: 3.5rem; margin-bottom: 0.4rem; }
+  .result-screen h2 { font-size: 1.6rem; font-weight: 900; color: #1a237e; margin-bottom: 0.3rem; }
+  .result-screen .r-score { font-size: 2.4rem; font-weight: 900; color: #1565c0; margin-bottom: 0.3rem; }
+  .result-screen .r-msg { font-size: 1rem; color: #283593; font-weight: 600; margin-bottom: 1.3rem; }
+
+  @media (max-width: 380px) {
+    .card { padding: 1.1rem 0.9rem 1rem; }
+    .opt-grid { gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Assalomu Aleykum 😎</h1>
+  <p>Savollarga javob bering</p>
+</div>
+
+<div class="card" id="card"></div>
+
+<script>
+const questions = [
+  { q: "Ismim nima?", opts: ["Sardor", "Jahongir", "Bobur"], ans: 1 },
+  { q: "Qayerda tug'ilganman?", opts: ["Rossiya", "O'zbekiston", "Turkiya"], ans: 1 },
+  { q: "Yaxshi ko'rgan rangim?", opts: ["Qizil", "Yashil", "Qora-ko'k"], ans: 2 },
+  { q: "Yaxshi ko'rgan FastFoodim?", opts: ["Burger", "Lavash", "Pizza"], ans: 1 },
+  { q: "Kim meni ko'p yaxshi ko'radi?", opts: ["Opam", "Onam", "Akam"], ans: 1 },
+  { q: "Qaysi mashina yoqadi?", opts: ["Mercedes", "BMW", "Audi"], ans: 1 },
+  { q: "Qaysi davlatni yoqtiraman?", opts: ["Germaniya", "Yaponiya", "Amerika"], ans: 2 },
+  { q: "Yaxshi ko'rgan o'yinim?", opts: ["Minecraft", "PUBG Mobile", "FIFA"], ans: 1 },
+  { q: "Yaxshi ko'rgan sportim?", opts: ["Basketball", "Tennis", "Futbol"], ans: 2 },
+  { q: "Yaxshi ko'rgan insonim?", opts: ["Do'stim", "Onajonim", "O'zim"], ans: 1 }
+];
+
+let cur = 0, score = 0, answered = false;
+let wrongJumps = {};
+
+function showStart() {
+  document.getElementById('card').innerHTML = `
+    <div class="start-screen">
+      <div class="flower">💡</div>
+      <h2>Tayyormisz ?</h2>
+      <p>10 ta savol sizni kutmoqda.</p>
+      <p>⚠️ Ehtiyot bo'ling, ayrim javoblar <b>injiq!</b> 😁</p>
+      <button class="btn-start" onclick="startQuiz()">Boshlash 🚀</button>
+    </div>`;
+}
+
+function showQuestion() {
+  answered = false;
+  wrongJumps = {};
+  const q = questions[cur];
+  const pct = (cur / questions.length) * 100;
+  const correctPos = Math.floor(Math.random() * 3);
+  const wrongOpts = q.opts.filter((_, i) => i !== q.ans);
+  let wrongIdx = 0;
+  const slots = [0, 1, 2].map(pos => {
+    if (pos === correctPos) return { text: q.opts[q.ans], isCorrect: true };
+    return { text: wrongOpts[wrongIdx++], isCorrect: false };
+  });
+
+  document.getElementById('card').innerHTML = `
+    <div class="q-label">Savol ${cur+1} / ${questions.length}</div>
+    <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+    <div class="q-text">${q.q}</div>
+    <div class="opt-grid" id="grid"></div>
+    <div class="feedback" id="fb"></div>`;
+
+  const grid = document.getElementById('grid');
+
+  slots.forEach((slot, pos) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt ' + (slot.isCorrect ? 'opt-correct' : 'opt-wrong');
+    btn.textContent = slot.text;
+    btn.id = 'slot' + pos;
+
+    if (slot.isCorrect) {
+      btn.onclick = handleCorrect;
+    } else {
+      wrongJumps[pos] = 0;
+      btn.addEventListener('mouseenter', () => tryJump(pos));
+      btn.addEventListener('touchstart', (e) => { e.preventDefault(); tryJump(pos); }, { passive: false });
+      btn.onclick = () => tryJump(pos);
+    }
+
+    grid.appendChild(btn);
+  });
+}
+
+function tryJump(pos) {
+  if (answered) return;
+  const btn = document.getElementById('slot' + pos);
+  if (!btn || btn.classList.contains('frozen')) return;
+  if (wrongJumps[pos] >= 2) { btn.classList.add('frozen'); return; }
+
+  wrongJumps[pos]++;
+  btn.classList.remove('shaking');
+  void btn.offsetWidth;
+  btn.classList.add('shaking');
+
+  const wrongPositions = Object.keys(wrongJumps).map(Number).filter(p => p !== pos);
+  if (wrongPositions.length > 0) {
+    const swapPos = wrongPositions[Math.floor(Math.random() * wrongPositions.length)];
+    swapButtons(pos, swapPos);
+  }
+
+  if (wrongJumps[pos] >= 2) {
+    setTimeout(() => {
+      const b = document.getElementById('slot' + pos);
+      if (b) b.classList.add('frozen');
+    }, 400);
+  }
+}
+
+function swapButtons(posA, posB) {
+  const btnA = document.getElementById('slot' + posA);
+  const btnB = document.getElementById('slot' + posB);
+  if (!btnA || !btnB) return;
+  const tempText = btnA.textContent;
+  btnA.textContent = btnB.textContent;
+  btnB.textContent = tempText;
+  const tempJumps = wrongJumps[posA];
+  wrongJumps[posA] = wrongJumps[posB];
+  wrongJumps[posB] = tempJumps;
+  btnA.id = 'slot' + posB;
+  btnB.id = 'slot' + posA;
+  const aFrozen = btnA.classList.contains('frozen');
+  const bFrozen = btnB.classList.contains('frozen');
+  if (aFrozen) { btnA.classList.remove('frozen'); btnB.classList.add('frozen'); }
+  else if (bFrozen) { btnB.classList.remove('frozen'); btnA.classList.add('frozen'); }
+}
+
+function handleCorrect() {
+  if (answered) return;
+  answered = true;
+  score++;
+  document.querySelectorAll('.opt-wrong').forEach(b => b.classList.add('frozen'));
+  document.getElementById('fb').innerHTML = "<span class='fb-ok'>✅ To'g'ri javob!</span>";
+  setTimeout(() => { cur++; cur < questions.length ? showQuestion() : showResult(); }, 900);
+}
+
+function showResult() {
+  const emoji = score >= 9 ? '🏆' : score >= 7 ? '🎉' : score >= 5 ? '😊' : '💪';
+  const msg   = score >= 9 ? 'Mukammal!' : score >= 7 ? "Zo'r natija!" : score >= 5 ? 'Yaxshi urinish!' : "Yana urinib ko'ring!";
+  document.getElementById('card').innerHTML = `
+    <div class="result-screen">
+      <div class="r-emoji">${emoji}</div>
+      <h2>${msg}</h2>
+      <div class="r-score">${score} / ${questions.length}</div>
+      <div class="r-msg">Siz ${score} ta savolga to'g'ri javob berdingiz</div>
+      <button class="btn-start" onclick="restart()">Qayta o'ynash 🎓</button>
+    </div>`;
+}
+
+function startQuiz() { cur = 0; score = 0; showQuestion(); }
+function restart()   { cur = 0; score = 0; showQuestion(); }
+
+showStart();
+</script>
+</body>
+</html>
